@@ -41,6 +41,7 @@
       <a href="index.html">← All games</a>
       <a href="#what">Game</a>
       <a href="#features">Features</a>
+      <a href="#motion">In motion</a>
       <a href="#screens">Screens</a>
       <a href="#support">Support</a>
       <a href="#privacy">Privacy</a>
@@ -98,14 +99,14 @@
       <div class="feature">
         <div class="ico">🛠️</div>
         <h3>Spend It Your Way</h3>
-        <p>A Gradius-style power bar: bank cells and choose speed, missiles, laser,
-          shield or satellites — and take a weapon twice to upgrade it.</p>
+        <p>A Gradius-style power bar: bank cells and choose repairs, missiles, double
+          shot, laser, satellites or shield — and take a weapon twice to upgrade it.</p>
       </div>
       <div class="feature">
         <div class="ico">🚀</div>
-        <h3>Three Hulls</h3>
-        <p>Heavy, all-rounder or light. Same arsenal on each; they differ in how they
-          fly and how hard every shot lands.</p>
+        <h3>The MK-3 Interceptor</h3>
+        <p>One hull, built light and quick, with a dash that carries you through a wall
+          of fire and clears the bullets it meets.</p>
       </div>
       <div class="feature">
         <div class="ico">🏜️</div>
@@ -134,11 +135,60 @@
   </div>
 </section>
 
+<!-- ===================== In motion =====================
+     Looping MP4 rather than GIF, and that is a measured choice rather than a habit:
+     six seconds of the Pescator breach is 18MB as an 800px GIF and 3MB as an 800px
+     MP4 at better resolution and frame rate. GIF caps at 256 colours with no
+     inter-frame compression, and this game's water, caustics and parallax change
+     nearly every pixel every frame — the worst case there is for it.
+
+     autoplay + loop + muted + playsinline is what makes a video behave like a GIF
+     to a visitor; `muted` and `playsinline` are the two that let iOS Safari start it
+     without a tap. `poster` means the frame is there before the video decodes, so
+     the gallery never has four black holes in it on a slow connection. -->
+<section id="motion">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Moving pictures</p>
+      <h2 class="section-title">In motion</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gallery">
+      <figure class="shot wide">
+        <video src="assets/starfighter/clips/pescator.mp4" poster="assets/starfighter/clips/pescator.jpg"
+               autoplay loop muted playsinline preload="metadata"
+               aria-label="A vast red machine bursts out of the sea in a sheet of spray, in front of a drowned city, as the player's ship fires into it."></video>
+        <figcaption class="cap">High Water · Pescator surfaces</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <video src="assets/starfighter/clips/pelagos.mp4" poster="assets/starfighter/clips/pelagos.jpg"
+               autoplay loop muted playsinline preload="metadata"
+               aria-label="The ship flying under water past two whales, with sunlight shafting down through the surface above and a kelp seabed below."></video>
+        <figcaption class="cap">Pelagos · under the water</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <video src="assets/starfighter/clips/liner.mp4" poster="assets/starfighter/clips/liner.jpg"
+               autoplay loop muted playsinline preload="metadata"
+               aria-label="A grey and red capital ship filling the screen, its turrets firing, with Saturn's rings and tumbling rock behind it."></video>
+        <figcaption class="cap">Saturn · the Imperator</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <video src="assets/starfighter/clips/nautila.mp4" poster="assets/starfighter/clips/nautila.jpg"
+               autoplay loop muted playsinline preload="metadata"
+               aria-label="A huge red mechanical octopus on the seabed, tentacles spread, raising a cloud of silt as the player's ship attacks from above."></video>
+        <figcaption class="cap">Pelagos · Nautila</figcaption>
+      </figure>
+    </div>
+    <p class="gallery-hint">&larr; scroll for more &rarr;</p>
+  </div>
+</section>
+
 <!-- ===================== Screenshots ===================== -->
 <section id="screens">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Two stages built so far</p>
+      <p class="eyebrow">Nine stages, start to finish</p>
       <h2 class="section-title">Screenshots</h2>
     </div>
   </div>
@@ -146,33 +196,33 @@
     <div class="gallery">
       <figure class="shot wide">
         <img src="assets/starfighter/screens/01.png" loading="lazy"
-             alt="The player's ship and its three satellites firing four parallel laser lances across a desert canyon as drones explode.">
-        <figcaption class="cap">Stage 1 · First Light</figcaption>
+             alt="The player's ship firing a laser lance across a desert canyon into the Basilisk, a red tracked siege tank with its main gun levelled.">
+        <figcaption class="cap">First Light &middot; Basilisk</figcaption>
       </figure>
       <figure class="shot wide">
         <img src="assets/starfighter/screens/02.png" loading="lazy"
-             alt="A four-legged walker machine crossing the desert floor below the player's ship, its roof turret tracking upward.">
-        <figcaption class="cap">The Crawler</figcaption>
+             alt="A long red and grey warship broadside-on above a neon city at night, its armour split open and the words CORE EXPOSED on the boss bar.">
+        <figcaption class="cap">Neon Sprawl &middot; Karios</figcaption>
       </figure>
       <figure class="shot wide">
         <img src="assets/starfighter/screens/03.png" loading="lazy"
-             alt="The Warblade in its robot form, unfolded from a warship, lunging with a glowing cyan sword.">
-        <figcaption class="cap">The Warblade</figcaption>
+             alt="A red and grey mech in open space holding a glowing hexagonal energy shield, the moon behind it, as the player's ship closes in.">
+        <figcaption class="cap">High Orbit &middot; Magister-A</figcaption>
       </figure>
       <figure class="shot wide">
         <img src="assets/starfighter/screens/04.png" loading="lazy"
-             alt="The Leviathan capital ship filling the screen with every gun firing, the player's laser striking its hull.">
-        <figcaption class="cap">The Leviathan</figcaption>
+             alt="A grey fortress built into the lunar surface, its gun emplacements firing, the player's ship threading between the shots.">
+        <figcaption class="cap">Moon Side &middot; Bastion</figcaption>
       </figure>
       <figure class="shot wide">
         <img src="assets/starfighter/screens/05.png" loading="lazy"
-             alt="The Leviathan stripped of its guns, fires burning in the empty sockets, firing a wide beam from its prow.">
-        <figcaption class="cap">Core Exposed</figcaption>
+             alt="A long-legged spider machine burning amidships inside a girdered industrial hall, its core exposed.">
+        <figcaption class="cap">Deep Works &middot; Arach-X</figcaption>
       </figure>
       <figure class="shot wide">
         <img src="assets/starfighter/screens/06.png" loading="lazy"
-             alt="The ship skimming the tower blocks of a neon city of bridges and warehouses at dusk.">
-        <figcaption class="cap">Stage 2 · Neon Sprawl</figcaption>
+             alt="A mech lit from the side by a rising sun, the moon to its left and the curve of the Earth below, facing the player's ship.">
+        <figcaption class="cap">Krajna &middot; the last fight</figcaption>
       </figure>
     </div>
     <p class="gallery-hint">← scroll for more →</p>
@@ -212,6 +262,7 @@
       <a href="index.html">All games</a>
       <a href="#what">Game</a>
       <a href="#features">Features</a>
+      <a href="#motion">In motion</a>
       <a href="#screens">Screens</a>
       <a href="#support">Support</a>
       <a href="privacy-policy.html">Privacy</a>
