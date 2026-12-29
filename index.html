@@ -46,44 +46,98 @@
   </div>
 </header>
 
-<!-- ===================== Hero ===================== -->
+<!-- ===================== Masthead =====================
+     Deliberately small. This used to be a 512px mark, a wordmark, a tagline and a
+     paragraph, which filled the whole first screen on a laptop and pushed every game
+     below the fold — a label's logo is not what anyone came to see. The logo now sits
+     beside the name at icon size and the games start about 180px down. -->
 <a id="top"></a>
-<section class="hero hub-hero">
+<section class="hub-intro">
   <div class="wrap">
-    <img class="hub-mark" src="assets/icon-512.png?v=2" alt="AlexGames">
-    <h1 class="hub-title">ALEX<span class="star">GAMES</span></h1>
-    <p class="tagline">Tiny games, made with love</p>
-    <p class="lead">A one-person games label built by someone who grew up on 8-bit
-      classics. No ads, no tracking, no accounts — just the golden age of the arcade,
-      made fresh.</p>
+    <img class="hub-mark" src="assets/icon-512.png?v=2" alt="" width="72" height="72">
+    <div class="hub-intro-text">
+      <h1 class="hub-title">ALEX<span class="star">GAMES</span></h1>
+      <p class="hub-sub">Tiny games, made with love. No ads, no tracking, no accounts —
+        just the golden age of the arcade, made fresh.</p>
+    </div>
   </div>
 </section>
 
-<!-- ===================== Announcement ===================== -->
-<section class="tight" aria-label="Announcement">
+<!-- ===================== Featured carousel =====================
+     SCROLL-SNAP RATHER THAN A TRANSFORM TRACK. The slides are a horizontally
+     scrollable flex row with `scroll-snap-type: x mandatory`, so swipe, trackpad,
+     keyboard and the scrollbar all work with no JavaScript at all — the script only
+     adds auto-advance, the arrows and the dots. If it fails to load, or someone has
+     JS off, this is still a working gallery rather than one frozen slide.
+
+     ONE ART BOX, THREE SHAPES. Starfighter and Auxano have 1376x768 landscape key
+     art; Starbob only has a 556x1024 portrait poster. Rather than letterbox them to
+     the smallest common shape, every slide uses the same box and `object-fit:cover`,
+     and each picks its own `object-position` so the crop keeps the thing that
+     matters — Starbob's hero and his star, Kestrel's head and title block, Lillie at
+     the centre of the Auxano cast. -->
+<section class="featured" aria-label="Featured games">
   <div class="wrap">
-    <a class="ax-announce" href="auxano.html">
-      <img src="assets/auxano/title-h.png" alt="The Auxano Project key art: Lillie with a figure of light behind her, her friends and rivals around her, planets above London's riverside.">
-      <span class="ax-announce-body">
-        <span class="eyebrow">Announcing</span>
-        <span class="ax-announce-title">The Auxano Project</span>
-        <span class="ax-announce-text">Our first RPG. A physicist in London, a mind made of light,
-          and the one way humanity could outgrow a finite world. Every character talks back.</span>
-        <span class="game-cta">Meet the cast →</span>
-      </span>
-    </a>
+    <div class="car" id="car" aria-roledescription="carousel">
+
+      <div class="car-track" id="car-track" tabindex="0" aria-live="polite">
+
+        <article class="car-slide" aria-roledescription="slide" aria-label="1 of 3: The Auxano Project">
+          <a class="car-art" href="auxano.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/auxano/title-h.png" style="object-position:50% 50%"
+                 alt="" width="1376" height="768" fetchpriority="high">
+          </a>
+          <div class="car-body">
+            <p class="car-eyebrow"><span class="pill pill-new">New</span> In development</p>
+            <h2 class="car-title">The Auxano<br>Project</h2>
+            <p class="car-tag">Nothing reaches a new place until someone goes there first.</p>
+            <p class="car-text">A narrative RPG in 90s isometric pixel art. A physicist in
+              London, a mind made of light, and the one way humanity could outgrow a finite
+              world. Talk to anyone — every character talks back.</p>
+            <a class="btn" href="auxano.html">Meet the cast →</a>
+          </div>
+        </article>
+
+        <article class="car-slide" aria-roledescription="slide" aria-label="2 of 3: Starfighter SGL MK-3">
+          <a class="car-art" href="starfighter.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/starfighter/title-h.png" style="object-position:50% 50%"
+                 alt="" width="1376" height="768" loading="lazy">
+          </a>
+          <div class="car-body">
+            <p class="car-eyebrow"><span class="pill pill-soon">Coming soon</span> iPhone, iPad &amp; Android</p>
+            <h2 class="car-title">Starfighter<br>SGL MK-3</h2>
+            <p class="car-tag">Earn your arsenal!</p>
+            <p class="car-text">A horizontally-scrolling shooter in the Gradius tradition.
+              Nine hand-built stages, a power bar you spend how you like, and capital ships
+              you take apart gun by gun.</p>
+            <a class="btn" href="starfighter.html">View game →</a>
+          </div>
+        </article>
+
+        <article class="car-slide" aria-roledescription="slide" aria-label="3 of 3: Starbob">
+          <a class="car-art" href="starbob.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/title-v.png" style="object-position:50% 28%"
+                 alt="" width="556" height="1024" loading="lazy">
+          </a>
+          <div class="car-body">
+            <p class="car-eyebrow"><span class="pill pill-out">Out now</span> On the App Store</p>
+            <h2 class="car-title">Starbob</h2>
+            <p class="car-tag">Catch the stars!</p>
+            <p class="car-text">A retro pixel-arcade climber. Bounce through ten hand-crafted
+              worlds, grab every star and outwit the zombies before the fuse burns out.</p>
+            <a class="btn" href="starbob.html">View game →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <button class="car-nav car-prev" type="button" aria-label="Previous game" hidden>‹</button>
+      <button class="car-nav car-next" type="button" aria-label="Next game" hidden>›</button>
+
+      <div class="car-dots" role="tablist" aria-label="Choose a game" hidden></div>
+    </div>
   </div>
 </section>
-<style>
-  .ax-announce{ display:grid; grid-template-columns:1.6fr 1fr; gap:0; text-decoration:none; color:inherit;
-                border:2px solid #58e1ff; border-radius:10px; overflow:hidden; background:rgba(88,225,255,.05); }
-  .ax-announce img{ width:100%; height:100%; object-fit:cover; display:block; image-rendering:pixelated; }
-  .ax-announce-body{ display:flex; flex-direction:column; justify-content:center; gap:.6rem; padding:1.5rem; }
-  .ax-announce-title{ font-family:'Press Start 2P',monospace; font-size:1.05rem; line-height:1.5; color:#f0b429; }
-  .ax-announce-text{ opacity:.9; }
-  .ax-announce:hover{ border-color:#f0b429; }
-  @media (max-width: 720px){ .ax-announce{ grid-template-columns:1fr; } }
-</style>
 
 <!-- ===================== Games ===================== -->
 <section id="games" class="tight">
@@ -103,7 +157,7 @@
           <p class="game-tag">Catch the stars!</p>
           <p>A retro pixel-arcade climber. Bounce through ten hand-crafted worlds,
             grab every star and outwit the zombies before the fuse burns out.</p>
-          <p class="game-meta">Out now on the App Store · Android to follow</p>
+          <p class="game-meta"><span class="game-status pill-out">Out now</span><br>App Store · Android to follow</p>
           <span class="game-cta">View game →</span>
         </div>
       </a>
@@ -122,21 +176,21 @@
           <p>A horizontally-scrolling shooter in the Gradius tradition. Fly hand-built
             stages, spend what you collect on the weapons you want, and take a capital
             ship apart gun by gun.</p>
-          <p class="game-meta">Coming soon to iPhone, iPad &amp; Android</p>
+          <p class="game-meta"><span class="game-status pill-soon">Coming soon</span><br>iPhone, iPad &amp; Android</p>
           <span class="game-cta">View game →</span>
         </div>
       </a>
 
       <a class="game-card" href="auxano.html">
         <div class="game-art">
-          <img src="assets/auxano/title-h.png" style="object-position:30% 50%" alt="The Auxano Project key art: Lillie in the centre with a figure made of light behind her." loading="lazy">
+          <img class="art-left" src="assets/auxano/title-h.png" alt="The Auxano Project key art: Lillie in the centre with a figure made of light behind her." loading="lazy">
         </div>
         <div class="game-body">
           <h3>The Auxano<br>Project</h3>
           <p class="game-tag">Nothing reaches a new place until someone goes there first.</p>
           <p>A narrative RPG in 90s isometric pixel art. Talk to anyone, earn their
             trust, and build the one thing that could let humanity grow past a finite world.</p>
-          <p class="game-meta">In development · play at auxano.alexgames.net</p>
+          <p class="game-meta"><span class="game-status pill-new">In development</span><br>play at auxano.alexgames.net</p>
           <span class="game-cta">View game →</span>
         </div>
       </a>
@@ -204,5 +258,6 @@
 </footer>
 
 <script src="stars.js" defer></script>
+<script src="carousel.js" defer></script>
 </body>
 </html>

@@ -544,3 +544,211 @@ footer.site small{ font-size:.8rem; }
 
 /* A card whose art reads best from its top edge rather than its middle (see index.html). */
 .game-art img.art-top{ object-position:top; }
+
+/* =========================================================================
+   HUB FRONT PAGE — masthead, featured carousel, lineup
+   Added 2026-12-29. Replaces the full-screen label hero, which put a 512px
+   icon, a wordmark, a tagline and a paragraph above the fold and left the
+   games entirely below it. Nobody arrives at a label's page to read the label.
+   ========================================================================= */
+
+/* ---- compact masthead --------------------------------------------------- */
+.hub-intro{ padding:clamp(1.4rem, 3.5vw, 2.4rem) 0 clamp(1rem, 2.5vw, 1.6rem); }
+.hub-intro .wrap{
+  display:flex; align-items:center; gap:clamp(.9rem, 2.5vw, 1.4rem);
+}
+.hub-intro .hub-mark{
+  width:clamp(52px, 9vw, 72px); height:auto; flex:0 0 auto;
+  margin:0;                                   /* was auto-centred in the old hero */
+  border-radius:18px;
+  box-shadow:0 0 22px rgba(255,211,77,.28), 0 10px 30px rgba(0,0,0,.5);
+}
+.hub-intro-text{ min-width:0; }
+.hub-intro .hub-title{
+  font-size:clamp(1.05rem, 3.4vw, 1.7rem);
+  margin:0 0 .35rem;
+}
+.hub-sub{
+  margin:0; color:var(--muted); font-size:clamp(.88rem, 1.6vw, 1rem); line-height:1.55;
+  max-width:46rem;
+}
+
+/* ---- featured carousel -------------------------------------------------- */
+.featured{ padding:clamp(.5rem, 2vw, 1.2rem) 0 clamp(1.6rem, 4vw, 2.6rem); }
+
+.car{ position:relative; }
+
+/* The scroller. scroll-snap does the hard part, so swipe, trackpad, keyboard and
+   the scrollbar all work before a line of JavaScript runs. */
+.car-track{
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+  border-radius:var(--radius);
+  outline-offset:3px;
+}
+.car-track::-webkit-scrollbar{ display:none; }
+
+.car-slide{
+  flex:0 0 100%;
+  min-width:0;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  display:grid;
+  grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items:stretch;
+  min-height:clamp(280px, 26vw, 360px);
+  background:linear-gradient(180deg, var(--card) 0%, var(--panel) 100%);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+
+/* NO aspect-ratio HERE. As a stretched grid item the art gets a definite height
+   from the row, and `aspect-ratio` then computes its WIDTH from that height — 384px
+   tall became 615px wide in a 548px column and the picture spilled under the text.
+   The row height comes from .car-slide's min-height instead, and the art simply
+   fills its cell. The ratio is only used in the stacked layout below, where the
+   height really is auto. */
+/* align-self:center, NOT the default stretch, and that is what makes aspect-ratio
+   safe here. Stretched, the art gets a definite height from the row and the ratio
+   computes its WIDTH from that — 615px in a 548px column, spilling under the text.
+   Centred, the width is definite (the column) and the ratio derives the HEIGHT, so
+   the box is 16:9 like the key art and almost nothing is cropped sideways. Before
+   this the box was 1.28:1 against 1.79:1 art and both landscape posters showed half
+   of their own title. */
+.car-art{
+  position:relative; display:block;
+  align-self:center;
+  width:100%; min-width:0;
+  aspect-ratio:16/9;
+  background:#06060f; overflow:hidden;
+}
+
+/* THE IMAGE IS TAKEN OUT OF FLOW, and that is the whole trick here.
+   Left in flow with height:100% in a box whose height is indefinite, an image
+   falls back to its INTRINSIC height — so Starbob's 556x1024 portrait poster, at
+   548px wide, made its slide 1009px tall and, because the track is one flex row,
+   dragged the other two slides to the same height. Absolutely positioned, the art
+   contributes no height at all: the row is the body plus .car-slide's min-height,
+   and all three slides match whatever shape their key art happens to be. */
+.car-art img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;                 /* per-slide object-position is set inline */
+  image-rendering:pixelated;
+  transition:transform .4s ease;
+}
+.car-slide:hover .car-art img{ transform:scale(1.03); }
+
+.car-body{
+  position:relative; z-index:1;      /* never let art sit over the words */
+  display:flex; flex-direction:column; justify-content:center;
+  gap:.55rem;
+  padding:clamp(1.1rem, 2.6vw, 2rem);
+  min-width:0;
+}
+.car-eyebrow{
+  margin:0; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.pill{
+  display:inline-block; padding:.2rem .55rem; border-radius:999px;
+  font-size:.68rem; letter-spacing:.1em; line-height:1.6;
+  border:1px solid currentColor;
+}
+.pill-new{ color:#58e1ff; }
+.pill-soon{ color:var(--sun-2); }
+.pill-out{ color:#7ee081; }
+
+.car-title{
+  font-family:var(--arcade);
+  font-size:clamp(.92rem, 2.1vw, 1.35rem);
+  line-height:1.5; text-transform:uppercase;
+  color:var(--ink); margin:.1rem 0 .1rem;
+}
+.car-tag{
+  margin:0; font-family:var(--mono); font-size:.78rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gold);
+}
+.car-text{ margin:.2rem 0 .4rem; font-size:.97rem; }
+.car-body .btn{ align-self:flex-start; margin-top:.3rem; }
+
+/* ---- arrows and dots (revealed by carousel.js, so they never appear dead) -- */
+.car-nav{
+  /* ABOVE .car-body, which carries z-index:1 to keep the art off the words. Without
+     this the next arrow sits under the text panel and the click lands on the slide
+     instead of the button — the arrow looked fine and did nothing. */
+  position:absolute; z-index:3; top:50%; transform:translateY(-50%);
+  width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center;
+  font-size:1.6rem; line-height:1; padding-bottom:4px;
+  cursor:pointer;
+  color:var(--ink);
+  background:rgba(11,11,26,.78);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(6px);
+  transition:background .18s ease, border-color .18s ease, color .18s ease;
+}
+.car-nav:hover{ background:rgba(11,11,26,.95); border-color:var(--gold-deep); color:var(--gold); }
+.car-nav:disabled{ opacity:.3; cursor:default; }
+.car-prev{ left:10px; }
+.car-next{ right:10px; }
+
+/* Keep the words out from under the next arrow. It floats over the body column, and
+   without this it sat on top of the last word of three different lines. */
+@media (min-width:861px){
+  .car-body{ padding-right:4.4rem; }
+}
+
+.car-dots{ display:flex; justify-content:center; gap:.55rem; margin-top:1rem; }
+.car-dot{
+  width:9px; height:9px; padding:0; border-radius:50%; cursor:pointer;
+  background:var(--line-2); border:0;
+  transition:background .18s ease, transform .18s ease;
+}
+.car-dot[aria-selected="true"]{ background:var(--gold); transform:scale(1.35); }
+
+/* ---- the lineup below --------------------------------------------------- */
+.game-art img.art-mid-low{ object-position:50% 68%; }
+.game-art img.art-left{ object-position:30% 50%; }
+.game-status{
+  display:inline-block; margin:0 0 .7rem; padding:.18rem .5rem; border-radius:999px;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  border:1px solid currentColor;
+}
+
+/* ---- responsive --------------------------------------------------------- */
+@media (max-width:860px){
+  .car-slide{ grid-template-columns:1fr; min-height:0; }
+  .car-art{ align-self:stretch; }
+  .car-body{ justify-content:flex-start; }
+  .car-nav{ width:38px; height:38px; font-size:1.3rem; }
+  .car-prev{ left:6px; }
+  .car-next{ right:6px; }
+}
+@media (max-width:560px){
+  .hub-intro .wrap{ gap:.8rem; }
+  .hub-sub{ font-size:.86rem; }
+  /* The arrows sit over the art on a phone and a thumb has the dots and a swipe
+     anyway, so they only get in the way. */
+  .car-nav{ display:none; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .car-track{ scroll-behavior:auto; }
+  .car-art img, .car-nav, .car-dot{ transition:none; }
+  .car-slide:hover .car-art img{ transform:none; }
+}
+
+/* .game-meta carries `margin-top:auto` to push the status and the CTA to the bottom
+   of a card, so three cards with descriptions of different lengths still line up
+   along their last row. It never worked: `.game-body p` is specificity 0-0-1-1
+   against .game-meta's 0-0-1-0, and its `margin` SHORTHAND reset the top to zero.
+   Measured — the three CTAs sat 103px, 53px and 27px off the bottom. */
+.game-body .game-meta{ margin-top:auto; }
